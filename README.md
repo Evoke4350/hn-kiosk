@@ -1,5 +1,7 @@
 # HN Kiosk
 
+[![Build APK](https://github.com/Evoke4350/hn-kiosk/actions/workflows/build.yml/badge.svg)](https://github.com/Evoke4350/hn-kiosk/actions/workflows/build.yml)
+
 A fast, reactive **Hacker News reader** for Android, built as a fullscreen kiosk with an
 on-device behavioral ML pipeline. No Google Play Services, no accounts, no trackers —
 runs entirely on-device. Built to run well on cheap hardware (developed on a 2 GB
