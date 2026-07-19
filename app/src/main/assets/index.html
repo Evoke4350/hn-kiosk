@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HN Kiosk</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="vendor/Readability.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo">Y</span><span class="wordmark">HN&nbsp;Kiosk</span></div>
+    <nav id="tabs"></nav>
+    <button id="searchBtn" class="icon-btn" title="Search" aria-label="Search">&#x1f50d;</button>
+    <button id="refreshBtn" class="icon-btn" title="Refresh" aria-label="Refresh">&#x21bb;</button>
+  </header>
+  <div id="searchRow" class="search-row hidden">
+    <input id="searchInput" type="search" placeholder="Search Hacker News (Algolia)…" autocomplete="off">
+    <button id="searchClose" class="icon-btn">&#x2715;</button>
+  </div>
+
+  <button id="newPill" class="new-pill hidden"></button>
+  <main id="feed" class="feed"></main>
+  <div id="feedLoader" class="feed-loader hidden"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+
+  <section id="panel" class="panel" aria-hidden="true">
+    <div class="panel-bar">
+      <button id="panelBack" class="icon-btn">&#x2039;</button>
+      <div class="seg">
+        <button data-view="reader" class="seg-btn active">Reader</button>
+        <button data-view="web" class="seg-btn">Preview</button>
+        <button data-view="comments" class="seg-btn">Comments</button>
+      </div>
+      <button id="panelSave" class="icon-btn" title="Save">&#x2606;</button>
+      <button id="panelSummary" class="icon-btn ai" title="Summarize">&#x2728;</button>
+    </div>
+    <div id="panelMeta" class="panel-meta"></div>
+    <div id="panelBody" class="panel-body"></div>
+  </section>
+
+  <button id="hlBtn" class="hl-btn hidden">&#x2728; Highlight</button>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><span id="modalTitle">Export</span><button id="modalClose" class="icon-btn">&#x2715;</button></div>
+      <textarea id="modalText" readonly></textarea>
+      <div class="modal-actions"><button id="modalCopy" class="btn-primary">Copy to clipboard</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+  <script src="pipeline.js"></script>
+</body>
+</html>
